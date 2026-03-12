@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Enduro</title>
+    <!-- Firebase SDKs -->
+    <script type="module" src="app.js" defer></script>
+    <script type="module" src="game.js" defer></script>
+    <!-- Styling -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="retro-container">
+        <!-- Auth View -->
+        <div id="auth-view" class="view active">
+            <h1>RETRO ENDURO</h1>
+            <div class="auth-box">
+                <input type="email" id="email-input" placeholder="EMAIL" autocomplete="email">
+                <input type="password" id="password-input" placeholder="PASSWORD" autocomplete="current-password">
+                <div class="auth-buttons">
+                    <button id="login-btn" class="retro-btn">LOGIN</button>
+                    <button id="signup-btn" class="retro-btn">SIGN UP</button>
+                </div>
+                <div id="auth-error" class="error-message"></div>
+            </div>
+            <div class="leaderboard-preview">
+                <h2>TOP RACERS</h2>
+                <ul id="leaderboard-preview-list">Loading...</ul>
+            </div>
+        </div>
+
+        <!-- Game Menu View -->
+        <div id="menu-view" class="view hidden">
+            <h1>RETRO ENDURO</h1>
+            <div class="user-info">
+                Logged in as: <span id="user-email-display"></span>
+                <button id="logout-btn" class="retro-btn text-small">LOGOUT</button>
+            </div>
+            <button id="start-game-btn" class="retro-btn primary-btn pulse">START RACE</button>
+            
+            <div class="leaderboard-full">
+                <h2>GLOBAL LEADERBOARD</h2>
+                <ul id="leaderboard-full-list">Loading...</ul>
+            </div>
+        </div>
+
+        <!-- Game Canvas View -->
+        <div id="game-view" class="view hidden">
+            <div class="hud">
+                <div class="score-display">SCORE: <span id="current-score">0</span></div>
+            </div>
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+            
+            <div id="mobile-controls" class="mobile-controls">
+                <div id="btn-left" class="mobile-btn">LEFT</div>
+                <div id="btn-right" class="mobile-btn">RIGHT</div>
+            </div>
+            
+            <div id="game-over-modal" class="modal hidden">
+                <div class="modal-content">
+                    <h2>GAME OVER</h2>
+                    <p>FINAL SCORE: <span id="final-score"></span></p>
+                    <p id="saving-status"></p>
+                    <div class="modal-buttons">
+                        <button id="play-again-btn" class="retro-btn pulse">PLAY AGAIN</button>
+                        <button id="back-to-menu-btn" class="retro-btn">MENU</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
