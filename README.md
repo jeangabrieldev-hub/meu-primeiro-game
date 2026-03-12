@@ -23,5 +23,5 @@ Você pode jogar a versão oficial aqui: https://jeangabrieldev-hub.github.io/me
 - `game.js`: Lógica principal da pista, movimento e colisões.
 - `app.js`: Configuração e comunicação com o Firebase.
 
-👤 Desenvolvedor
+👤 Desenvolvedor:
 Projeto desenvolvido por **Jean Gabriel**.
